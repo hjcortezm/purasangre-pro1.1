@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Sistema profesional de análisis de carreras de caballos con IA y machine learning">
+    <meta name="theme-color" content="#0f3460">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Purasangre Pro">
+    
+    <title>Purasangre Pro - Análisis de Carreras</title>
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/styles.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">🏇</div>
+            <h1>Purasangre Pro</h1>
+            <div class="splash-loader"></div>
+            <p>Cargando...</p>
+        </div>
+    </div>
+
+    <!-- Install Prompt -->
+    <div id="install-prompt" class="install-prompt hidden">
+        <div class="install-content">
+            <button id="install-close" class="install-close">✕</button>
+            <div class="install-icon">🏇</div>
+            <h3>Instalar Purasangre Pro</h3>
+            <p>Instala la app en tu dispositivo para acceso rápido y funcionamiento offline</p>
+            <button id="install-button" class="btn-install">Instalar App</button>
+            <button id="install-later" class="btn-later">Más tarde</button>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <button id="menu-toggle" class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1 class="app-title">Purasangre Pro</h1>
+            <button id="sync-button" class="sync-button" title="Sincronizar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav id="nav-menu" class="nav-menu">
+            <div class="nav-header">
+                <div class="nav-logo">🏇</div>
+                <h2>Menú</h2>
+            </div>
+            <ul class="nav-list">
+                <li><a href="#home" class="nav-link active" data-page="home">
+                    <span class="nav-icon">🏠</span>
+                    <span>Inicio</span>
+                </a></li>
+                <li><a href="#search" class="nav-link" data-page="search">
+                    <span class="nav-icon">🔍</span>
+                    <span>Buscar Carreras</span>
+                </a></li>
+                <li><a href="#analysis" class="nav-link" data-page="analysis">
+                    <span class="nav-icon">📊</span>
+                    <span>Análisis</span>
+                </a></li>
+                <li><a href="#stats" class="nav-link" data-page="stats">
+                    <span class="nav-icon">📈</span>
+                    <span>Estadísticas</span>
+                </a></li>
+                <li><a href="#backtest" class="nav-link" data-page="backtest">
+                    <span class="nav-icon">🧪</span>
+                    <span>Backtesting</span>
+                </a></li>
+                <li><a href="#alerts" class="nav-link" data-page="alerts">
+                    <span class="nav-icon">🔔</span>
+                    <span>Alertas</span>
+                </a></li>
+                <li><a href="#settings" class="nav-link" data-page="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Configuración</span>
+                </a></li>
+                <li><a href="#about" class="nav-link" data-page="about">
+                    <span class="nav-icon">ℹ️</span>
+                    <span>Acerca de</span>
+                </a></li>
+            </ul>
+            <div class="nav-footer">
+                <p>Versión 1.0.0</p>
+                <p id="connection-status" class="connection-status">
+                    <span class="status-dot online"></span>
+                    En línea
+                </p>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="main-content" class="main-content">
+            <!-- Page: Home -->
+            <section id="page-home" class="page active">
+                <div class="page-header">
+                    <h2>🏇 Bienvenido a Purasangre Pro</h2>
+                    <p>Sistema inteligente de análisis de carreras</p>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-card" data-action="search">
+                        <div class="action-icon">🔍</div>
+                        <h3>Buscar Carreras</h3>
+                        <p>Encuentra PPs disponibles</p>
+                    </button>
+                    <button class="action-card" data-action="analysis">
+                        <div class="action-icon">📊</div>
+                        <h3>Ver Análisis</h3>
+                        <p>Análisis con IA</p>
+                    </button>
+                    <button class="action-card" data-action="stats">
+                        <div class="action-icon">📈</div>
+                        <h3>Estadísticas</h3>
+                        <p>ROI y rendimiento</p>
+                    </button>
+                    <button class="action-card" data-action="backtest">
+                        <div class="action-icon">🧪</div>
+                        <h3>Backtesting</h3>
+                        <p>Probar estrategias</p>
+                    </button>
+                </div>
+
+                <div class="info-cards">
+                    <div class="info-card">
+                        <h3>💡 Consejo del día</h3>
+                        <p>Revisa los niveles de confianza: 🟢 Verde para apuestas recomendadas, 🟡 Amarillo para precaución, 🔴 Rojo para evitar.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>🎯 Características</h3>
+                        <ul>
+                            <li>✅ Motor de análisis con ML</li>
+                            <li>✅ Búsqueda automática de PPs</li>
+                            <li>✅ Sistema de backtesting</li>
+                            <li>✅ Alertas en tiempo real</li>
+                            <li>✅ Funciona offline</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page: Search -->
+            <section id="page-search" class="page">
+                <div class="page-header">
+                    <h2>🔍 Buscar Carreras</h2>
+                    <p>Encuentra Past Performances disponibles</p>
+                </div>
+
+                <div class="search-filters">
+                    <div class="filter-group">
+                        <label for="track-select">Hipódromo</label>
+                        <select id="track-select" class="form-select">
+                            <option value="">Todos</option>
+                            <option value="gulfstream">Gulfstream Park</option>
+                            <option value="santa-anita">Santa Anita</option>
+                            <option value="aqueduct">Aqueduct</option>
+                            <option value="oaklawn">Oaklawn Park</option>
+                            <option value="churchill">Churchill Downs</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="date-select">Fecha</label>
+                        <input type="date" id="date-select" class="form-input">
+                    </div>
+                    
+                    <button id="search-button" class="btn-primary">Buscar Carreras</button>
+                </div>
+
+                <div id="search-results" class="search-results">
+                    <div class="empty-state">
+                        <div class="empty-icon">🔍</div>
+                        <p>Selecciona filtros y presiona "Buscar Carreras"</p>
+                    </div>
+                </div>
+
+                <div id="search-loading" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p>Buscando carreras...</p>
+                </div>
+            </section>
+
+            <!-- Page: Analysis -->
+            <section id="page-analysis" class="page">
+                <div class="page-header">
+                    <h2>📊 Análisis de Carreras</h2>
+                    <p>Predicciones y recomendaciones</p>
+                </div>
+
+                <div class="analysis-filters">
+                    <button class="filter-chip active" data-filter="all">Todas</button>
+                    <button class="filter-chip" data-filter="green">🟢 Verde</button>
+                    <button class="filter-chip" data-filter="yellow">🟡 Amarillo</button>
+                    <button class="filter-chip" data-filter="red">🔴 Rojo</button>
+                </div>
+
+                <div id="analysis-results" class="analysis-results">
+                    <div class="empty-state">
+                        <div class="empty-icon">📊</div>
+                        <p>No hay análisis disponibles</p>
+                        <button class="btn-secondary" data-action="search">Buscar Carreras</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page: Stats -->
+            <section id="page-stats" class="page">
+                <div class="page-header">
+                    <h2>📈 Estadísticas</h2>
+                    <p>Rendimiento y métricas</p>
+                </div>
+
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-content">
+                            <span class="stat-label">ROI Total</span>
+                            <span class="stat-value" id="stat-roi">+0.0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <span class="stat-label">Win Rate</span>
+                            <span class="stat-value" id="stat-winrate">0.0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <span class="stat-label">Carreras Analizadas</span>
+                            <span class="stat-value" id="stat-races">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">💵</div>
+                        <div class="stat-content">
+                            <span class="stat-label">Bankroll</span>
+                            <span class="stat-value" id="stat-bankroll">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Rendimiento por Confianza</h3>
+                    <canvas id="confidence-chart"></canvas>
+                </div>
+
+                <div class="stats-table-container">
+                    <h3>Desglose Detallado</h3>
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Nivel</th>
+                                <th>Carreras</th>
+                                <th>Win Rate</th>
+                                <th>ROI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stats-table-body">
+                            <tr>
+                                <td colspan="4" class="text-center">Sin datos disponibles</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Page: Backtest -->
+            <section id="page-backtest" class="page">
+                <div class="page-header">
+                    <h2>🧪 Backtesting</h2>
+                    <p>Simula estrategias históricas</p>
+                </div>
+
+                <div class="backtest-config">
+                    <div class="form-group">
+                        <label for="strategy-select">Estrategia</label>
+                        <select id="strategy-select" class="form-select">
+                            <option value="principal_only">Solo Principal</option>
+                            <option value="value_bets">Apuestas de Valor</option>
+                            <option value="confidence_tiered">Por Nivel de Confianza</option>
+                            <option value="kelly_criterion">Criterio de Kelly</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="races-input">Número de Carreras</label>
+                        <input type="number" id="races-input" class="form-input" value="100" min="10" max="1000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bankroll-input">Bankroll Inicial ($)</label>
+                        <input type="number" id="bankroll-input" class="form-input" value="1000" min="100" step="100">
+                    </div>
+                    
+                    <button id="run-backtest" class="btn-primary">Ejecutar Backtest</button>
+                </div>
+
+                <div id="backtest-results" class="backtest-results hidden">
+                    <!-- Results will be injected here -->
+                </div>
+            </section>
+
+            <!-- Page: Alerts -->
+            <section id="page-alerts" class="page">
+                <div class="page-header">
+                    <h2>🔔 Alertas</h2>
+                    <p>Configuración de notificaciones</p>
+                </div>
+
+                <div class="alerts-config">
+                    <div class="alert-toggle">
+                        <div class="toggle-info">
+                            <h3>Notificaciones Push</h3>
+                            <p>Recibe alertas en tiempo real</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="push-notifications-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="alert-toggle">
+                        <div class="toggle-info">
+                            <h3>Oportunidades de Valor</h3>
+                            <p>Alerta cuando hay valor positivo</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="value-alerts-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="alert-toggle">
+                        <div class="toggle-info">
+                            <h3>Cambios de Odds</h3>
+                            <p>Notificar movimientos significativos</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="odds-alerts-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="min-confidence">Nivel Mínimo de Confianza</label>
+                        <select id="min-confidence" class="form-select">
+                            <option value="red">Rojo (Todos)</option>
+                            <option value="yellow" selected>Amarillo (Media+)</option>
+                            <option value="green">Verde (Alta)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="alerts-history">
+                    <h3>Historial de Alertas</h3>
+                    <div id="alerts-list" class="alerts-list">
+                        <div class="empty-state">
+                            <div class="empty-icon">🔔</div>
+                            <p>No hay alertas recientes</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page: Settings -->
+            <section id="page-settings" class="page">
+                <div class="page-header">
+                    <h2>⚙️ Configuración</h2>
+                    <p>Personaliza la aplicación</p>
+                </div>
+
+                <div class="settings-section">
+                    <h3>General</h3>
+                    <div class="setting-item">
+                        <label for="theme-select">Tema</label>
+                        <select id="theme-select" class="form-select">
+                            <option value="dark">Oscuro</option>
+                            <option value="light">Claro</option>
+                            <option value="auto">Automático</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Datos</h3>
+                    <button id="clear-cache-button" class="btn-secondary">Limpiar Caché</button>
+                    <button id="export-data-button" class="btn-secondary">Exportar Datos</button>
+                    <button id="import-data-button" class="btn-secondary">Importar Datos</button>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Información</h3>
+                    <p><strong>Versión:</strong> 1.0.0</p>
+                    <p><strong>Última actualización:</strong> <span id="last-update">--</span></p>
+                    <p><strong>Espacio usado:</strong> <span id="storage-used">Calculando...</span></p>
+                </div>
+            </section>
+
+            <!-- Page: About -->
+            <section id="page-about" class="page">
+                <div class="page-header">
+                    <h2>ℹ️ Acerca de Purasangre Pro</h2>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-logo">🏇</div>
+                    <h3>Purasangre Pro v1.0</h3>
+                    <p class="about-tagline">Sistema Inteligente de Análisis de Carreras</p>
+                    
+                    <div class="features-list">
+                        <h4>Características Principales</h4>
+                        <ul>
+                            <li>🔍 Búsqueda automática de Past Performances</li>
+                            <li>🧠 Motor de análisis con Machine Learning</li>
+                            <li>📊 Base de datos histórica</li>
+                            <li>📈 Sistema de backtesting</li>
+                            <li>🔔 Alertas en tiempo real</li>
+                            <li>📱 Funciona offline</li>
+                            <li>💾 Sincronización automática</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-info">
+                        <p><strong>Desarrollado con:</strong> HTML5, CSS3, JavaScript (PWA)</p>
+                        <p><strong>Licencia:</strong> MIT</p>
+                        <p><strong>Soporte:</strong> <a href="mailto:soporte@purasangre.pro">soporte@purasangre.pro</a></p>
+                    </div>
+
+                    <div class="disclaimer">
+                        <h4>⚠️ Aviso Legal</h4>
+                        <p>Este sistema es para fines informativos y educativos. Las predicciones no garantizan resultados. Apuesta responsablemente.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation (Mobile) -->
+        <nav class="bottom-nav">
+            <a href="#home" class="bottom-nav-item active" data-page="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Inicio</span>
+            </a>
+            <a href="#search" class="bottom-nav-item" data-page="search">
+                <span class="nav-icon">🔍</span>
+                <span class="nav-label">Buscar</span>
+            </a>
+            <a href="#analysis" class="bottom-nav-item" data-page="analysis">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Análisis</span>
+            </a>
+            <a href="#stats" class="bottom-nav-item" data-page="stats">
+                <span class="nav-icon">📈</span>
+                <span class="nav-label">Stats</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Offline Page -->
+    <div id="offline-banner" class="offline-banner hidden">
+        <span>📡 Sin conexión - Trabajando en modo offline</span>
+        <button id="close-offline-banner">✕</button>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="/app.js"></script>
+</body>
+</html>
